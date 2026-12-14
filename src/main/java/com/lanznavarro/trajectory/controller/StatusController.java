@@ -1,15 +1,30 @@
 package com.lanznavarro.trajectory.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.lanznavarro.trajectory.model.Status;
+import com.lanznavarro.trajectory.model.StatusDTO;
+import com.lanznavarro.trajectory.service.StatusService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/status")
 public class StatusController {
 
-    @GetMapping("/status")
+    private final StatusService statusService;
+
+    public StatusController(StatusService statusService) {
+        this.statusService = statusService;
+    }
+
+    @GetMapping("/getStatus")
     public String getStatus() {
         return "Project Trajectory running";
     }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Status saveStatus(@RequestBody StatusDTO req) {
+        return statusService.saveStatus(req.name());
+    }
+
 }
