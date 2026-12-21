@@ -1,0 +1,5 @@
+CREATE TABLE life_area (
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   name VARCHAR(100) NOT NULL,
+   description VARCHAR(255)
+)
