@@ -1,0 +1,24 @@
+package com.lanznavarro.trajectory.controller;
+
+import com.lanznavarro.trajectory.model.LifeArea;
+import com.lanznavarro.trajectory.model.LifeAreaDTO;
+import com.lanznavarro.trajectory.service.LifeAreaService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/lifearea")
+public class LifeAreaController {
+
+    private LifeAreaService lifeAreaService;
+
+    public LifeAreaController(LifeAreaService lifeAreaService) {
+        this.lifeAreaService = lifeAreaService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public LifeArea create(@RequestBody LifeAreaDTO lifeAreaDTO) {
+        return lifeAreaService.saveLifeArea(lifeAreaDTO.name(), lifeAreaDTO.description());
+    }
+}

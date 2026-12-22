@@ -17,7 +17,10 @@ public class LifeArea {
     private String description;
 
     public LifeArea() {}
-    public LifeArea(String name, String description) {}
+    public LifeArea(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
 
     public Long getId() { return id; }
     public String getName() { return name; }
