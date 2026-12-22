@@ -4,6 +4,8 @@ import com.lanznavarro.trajectory.model.LifeArea;
 import com.lanznavarro.trajectory.repository.LifeAreaRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class LifeAreaService {
     private final LifeAreaRepository lifeAreaRepo;
@@ -15,5 +17,9 @@ public class LifeAreaService {
     public LifeArea saveLifeArea(String name, String description) {
         LifeArea lifeArea = new LifeArea(name, description);
         return lifeAreaRepo.save(lifeArea);
+    }
+
+    public List<LifeArea> findAll() {
+        return lifeAreaRepo.findAll();
     }
 }
