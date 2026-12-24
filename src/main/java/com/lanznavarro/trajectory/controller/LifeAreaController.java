@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/life-area")
 public class LifeAreaController {
 
-    private LifeAreaService lifeAreaService;
+    private final LifeAreaService lifeAreaService;
 
     public LifeAreaController(LifeAreaService lifeAreaService) {
         this.lifeAreaService = lifeAreaService;
@@ -28,4 +28,11 @@ public class LifeAreaController {
     public List<LifeArea> findAll() {
         return lifeAreaService.findAll();
     }
+
+    @GetMapping("/specific/{id}")
+    public LifeArea findSpecific(@PathVariable Long id) {
+        return lifeAreaService.findById(id);
+    }
+
+
 }

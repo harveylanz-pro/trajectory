@@ -1,6 +1,7 @@
 package com.lanznavarro.trajectory.service;
 
 import com.lanznavarro.trajectory.model.LifeArea;
+import com.lanznavarro.trajectory.model.LifeAreaDTO;
 import com.lanznavarro.trajectory.repository.LifeAreaRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,4 +23,9 @@ public class LifeAreaService {
     public List<LifeArea> findAll() {
         return lifeAreaRepo.findAll();
     }
+
+    public LifeArea findById(Long id) {
+        return lifeAreaRepo.findById(id).orElse(null);
+    }
+
 }
