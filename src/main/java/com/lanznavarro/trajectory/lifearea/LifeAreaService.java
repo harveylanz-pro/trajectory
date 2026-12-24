@@ -1,8 +1,5 @@
-package com.lanznavarro.trajectory.service;
+package com.lanznavarro.trajectory.lifearea;
 
-import com.lanznavarro.trajectory.model.LifeArea;
-import com.lanznavarro.trajectory.model.LifeAreaDTO;
-import com.lanznavarro.trajectory.repository.LifeAreaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

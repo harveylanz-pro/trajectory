@@ -1,8 +1,6 @@
-package com.lanznavarro.trajectory.controller;
+package com.lanznavarro.trajectory.lifearea;
 
-import com.lanznavarro.trajectory.model.LifeArea;
-import com.lanznavarro.trajectory.model.LifeAreaDTO;
-import com.lanznavarro.trajectory.service.LifeAreaService;
+import com.lanznavarro.trajectory.lifearea.dto.LifeAreaDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 

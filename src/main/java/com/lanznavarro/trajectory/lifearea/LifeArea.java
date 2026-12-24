@@ -1,4 +1,4 @@
-package com.lanznavarro.trajectory.model;
+package com.lanznavarro.trajectory.lifearea;
 
 import jakarta.persistence.*;
 

@@ -1,6 +1,5 @@
-package com.lanznavarro.trajectory.repository;
+package com.lanznavarro.trajectory.lifearea;
 
-import com.lanznavarro.trajectory.model.LifeArea;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface LifeAreaRepository extends JpaRepository<LifeArea, Long> {
