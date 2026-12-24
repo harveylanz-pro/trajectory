@@ -1,6 +1,7 @@
 package com.lanznavarro.trajectory.lifearea;
 
-import com.lanznavarro.trajectory.lifearea.dto.LifeAreaDTO;
+import com.lanznavarro.trajectory.lifearea.dto.CreateLifeAreaRequest;
+import com.lanznavarro.trajectory.lifearea.dto.LifeAreaResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,19 +19,17 @@ public class LifeAreaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LifeArea create(@RequestBody LifeAreaDTO lifeAreaDTO) {
-        return lifeAreaService.saveLifeArea(lifeAreaDTO.name(), lifeAreaDTO.description());
+    public LifeAreaResponse create(@RequestBody CreateLifeAreaRequest lifeAreaDTO) {
+        return lifeAreaService.saveLifeArea(lifeAreaDTO);
     }
 
     @GetMapping("/all")
-    public List<LifeArea> findAll() {
+    public List<LifeAreaResponse> findAll() {
         return lifeAreaService.findAll();
     }
 
     @GetMapping("/specific/{id}")
-    public LifeArea findSpecific(@PathVariable Long id) {
+    public LifeAreaResponse findSpecific(@PathVariable Long id) {
         return lifeAreaService.findById(id);
     }
-
-
 }

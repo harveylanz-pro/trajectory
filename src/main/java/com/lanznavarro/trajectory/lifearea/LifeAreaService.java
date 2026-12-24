@@ -1,7 +1,10 @@
 package com.lanznavarro.trajectory.lifearea;
 
+import com.lanznavarro.trajectory.lifearea.dto.CreateLifeAreaRequest;
+import com.lanznavarro.trajectory.lifearea.dto.LifeAreaResponse;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -12,17 +15,20 @@ public class LifeAreaService {
         this.lifeAreaRepo = lifeAreaRepo;
     }
 
-    public LifeArea saveLifeArea(String name, String description) {
-        LifeArea lifeArea = new LifeArea(name, description);
-        return lifeAreaRepo.save(lifeArea);
+    public LifeAreaResponse saveLifeArea(CreateLifeAreaRequest req) {
+        LifeArea lifeArea = LifeAreaMapper.createToEntity(req);
+        LifeArea savedLifeArea = lifeAreaRepo.save(lifeArea);
+        return LifeAreaMapper.toResponse(savedLifeArea);
     }
 
-    public List<LifeArea> findAll() {
-        return lifeAreaRepo.findAll();
+    public List<LifeAreaResponse> findAll() {
+        List<LifeArea> list = lifeAreaRepo.findAll();
+        return list.isEmpty() ? new ArrayList<>() : LifeAreaMapper.toResponseList(list);
     }
 
-    public LifeArea findById(Long id) {
-        return lifeAreaRepo.findById(id).orElse(null);
+    public LifeAreaResponse findById(Long id) {
+        LifeArea lifeArea =  lifeAreaRepo.findById(id).orElse(null);
+        return lifeArea != null ? LifeAreaMapper.toResponse(lifeArea) : null;
     }
 
 }
